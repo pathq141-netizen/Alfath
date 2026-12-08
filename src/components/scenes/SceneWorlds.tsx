@@ -49,7 +49,7 @@ function PortraitMesh() {
   });
 
   return (
-    <mesh position={[0, -0.08, 0.1]} scale={[3.28, 3.28, 1]} material={material}>
+    <mesh position={[0.48, -0.12, 0.72]} scale={[3.48, 3.48, 1]} material={material}>
       <planeGeometry args={[1, 1, 64, 64]} />
     </mesh>
   );
@@ -61,7 +61,7 @@ function PhotoShadow() {
     [],
   );
   return (
-    <mesh position={[0, -1.62, -0.38]} scale={[3.35, 0.78, 1]} material={material}>
+    <mesh position={[0.48, -1.72, 0.18]} scale={[3.55, 0.82, 1]} material={material}>
       <planeGeometry args={[1, 1]} />
     </mesh>
   );
@@ -181,6 +181,30 @@ export function HeroScene() {
           <mesh position={[2.0, 0.95, -0.3]}>
             <octahedronGeometry args={[0.17, 0]} />
             <meshStandardMaterial color="#1E6FFF" metalness={0.55} roughness={0.22} />
+          </mesh>
+        </Float>
+        <Float speed={0.72} rotationIntensity={0.55} floatIntensity={0.24}>
+          <mesh position={[-2.28, -0.55, 0.25]} rotation={[0.3, 0.2, 0.4]}>
+            <torusKnotGeometry args={[0.34, 0.075, 96, 12, 2, 3]} />
+            <meshPhysicalMaterial color="#A78BFA" metalness={0.86} roughness={0.16} clearcoat={1} emissive="#4C1D95" emissiveIntensity={0.22} />
+          </mesh>
+        </Float>
+        <Float speed={0.9} rotationIntensity={0.42} floatIntensity={0.2}>
+          <mesh position={[2.18, -0.62, 0.15]} rotation={[0.4, 0.6, 0.2]}>
+            <dodecahedronGeometry args={[0.34, 0]} />
+            <meshPhysicalMaterial color="#D8D4FE" metalness={0.92} roughness={0.12} clearcoat={1} />
+          </mesh>
+        </Float>
+        <Float speed={0.65} rotationIntensity={0.38} floatIntensity={0.16}>
+          <mesh position={[-1.85, 1.72, -0.25]} rotation={[0.8, 0.3, 0.5]}>
+            <torusGeometry args={[0.36, 0.035, 12, 72]} />
+            <meshStandardMaterial color="#8B5CF6" metalness={0.78} roughness={0.2} emissive="#6D28D9" emissiveIntensity={0.3} />
+          </mesh>
+        </Float>
+        <Float speed={0.8} rotationIntensity={0.5} floatIntensity={0.22}>
+          <mesh position={[2.35, 1.72, -0.45]} rotation={[0.3, 0.7, 0.1]}>
+            <octahedronGeometry args={[0.28, 1]} />
+            <meshPhysicalMaterial color="#64748B" metalness={0.94} roughness={0.14} wireframe />
           </mesh>
         </Float>
       </group>

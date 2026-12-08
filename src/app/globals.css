@@ -437,3 +437,133 @@ img, canvas, svg { display: block; max-width: 100%; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .cursor-orbit, .cursor-point { display: none !important; }
 }
+
+
+/* COSMIC REVISION — deep space palette, clearer typography and layered 3D stage */
+:root {
+  --white: #F8F7FF;
+  --paper: #090914;
+  --navy: #F3F0FF;
+  --electric: #A78BFA;
+  --soft-blue: #B9A7FF;
+  --forest: #31205F;
+  --emerald: #C4B5FD;
+  --mint: #DDD6FE;
+  --ink: #F4F1FF;
+  --muted: #B8B4C9;
+}
+html, body { background: #090914; color: #F4F1FF; }
+body { background:
+  radial-gradient(ellipse at 78% 18%, rgba(91, 33, 182, .22), transparent 34%),
+  radial-gradient(ellipse at 12% 76%, rgba(49, 46, 129, .15), transparent 38%),
+  #090914; }
+.noise-overlay { opacity: .055; mix-blend-mode: screen; }
+.section-shell { background-color: #0B0A16; }
+.hero-section {
+  min-height: max(760px, 100svh);
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(109, 40, 217, .25), transparent 34%),
+    radial-gradient(ellipse at 92% 90%, rgba(30, 41, 88, .35), transparent 38%),
+    linear-gradient(118deg, #080811 0%, #101020 55%, #090914 100%);
+}
+.hero-section::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(221,214,254,.5) .7px, transparent .8px);
+  background-size: 37px 37px; opacity: .16;
+  mask-image: linear-gradient(90deg, transparent 8%, black 60%, black);
+}
+.hero-grid-overlay {
+  z-index: 0; opacity: .2;
+  background-image: linear-gradient(to right, rgba(196,181,253,.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(196,181,253,.1) 1px, transparent 1px);
+  mask-image: linear-gradient(to right, transparent, black 65%, transparent);
+}
+.hero-index { color: rgba(221,214,254,.12); }
+.hero-scene {
+  z-index: 2; width: min(68vw, 1000px); right: -2%; opacity: 1;
+  filter: drop-shadow(0 24px 70px rgba(76,29,149,.24));
+}
+.hero-copy { z-index: 4; max-width: 760px; }
+.hero-title {
+  color: #F8F7FF;
+  text-shadow: 0 8px 42px rgba(167,139,250,.16);
+}
+.hero-name-last .split-text { color: #D8D4FE; }
+.hero-name-last b { color: #A78BFA; }
+.hero-description {
+  max-width: 440px; color: #E1DDF0; font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.85; text-shadow: 0 2px 18px rgba(0,0,0,.55);
+}
+.hero-eyebrow, .hero-bottom-meta, .hero-side-label, .hero-footnote, .scroll-cue { color: #C4C0D4; }
+.live-dot { background: #A78BFA; box-shadow: 0 0 0 5px rgba(167,139,250,.16), 0 0 18px rgba(167,139,250,.7); }
+.eyebrow-rule, .side-label-line { background-color: rgba(196,181,253,.65); }
+.button-primary { background: linear-gradient(115deg, #6D28D9, #31205F); border: 1px solid rgba(221,214,254,.32); box-shadow: 0 12px 36px rgba(76,29,149,.28); }
+.button-primary:hover { background: #7C3AED; }
+.button-text { color: #E9E4FA; }
+.button-text span, .scroll-cue svg { color: #C4B5FD; }
+.about-section, .skills-section, .projects-section, .contact-section { background-color: #0B0A16; color: #F4F1FF; }
+.about-section::before, .skills-section::before, .contact-section::before {
+  background: radial-gradient(ellipse at 80% 50%, rgba(91,33,182,.12), transparent 42%);
+}
+.section-heading, .section-heading h2, .section-heading .split-text { color: #F4F1FF; }
+.about-body, .about-body p, .skills-description, .contact-heading p { color: #C6C1D5; }
+.visual-caption, .skills-visual-top, .skills-visual-bottom, .stack-footnote,
+.projects-footer, .form-heading, .footer-topline, .footer-bottomline { color: #A9A3BC; }
+.stack-row { border-color: rgba(196,181,253,.18); color: #E9E4FA; }
+.stack-row:hover { background: rgba(124,58,237,.12); }
+.project-card, .contact-form-wrap { background: rgba(20,17,36,.78); border-color: rgba(196,181,253,.18); }
+.project-card h3, .project-card p, .contact-email { color: #F4F1FF; }
+.contact-form-wrap input, .contact-form-wrap textarea {
+  color: #F8F7FF; background: rgba(7,7,16,.72); border-color: rgba(196,181,253,.24);
+}
+.contact-form-wrap input::placeholder, .contact-form-wrap textarea::placeholder { color: #8F89A5; }
+.site-footer { background: #07070F; color: #F4F1FF; }
+.footer-bigline { color: #F4F1FF; }
+.footer-bigline span { color: #A78BFA; }
+.scene-fallback-mark > span { color: rgba(221,214,254,.3); }
+.scene-fallback-ring { border-color: rgba(167,139,250,.38); }
+.scene-fallback-ring-b { border-color: rgba(129,140,248,.32); }
+.scene-shell canvas { filter: saturate(1.12) contrast(1.04); }
+.scroll-cue { color: #C6C1D5; }
+
+@media (max-width: 760px) {
+  .hero-section {
+    min-height: 900px; min-height: max(900px, 112svh);
+    align-items: flex-start; padding: 126px 0 92px;
+    background:
+      radial-gradient(ellipse at 76% 70%, rgba(109,40,217,.27), transparent 42%),
+      linear-gradient(160deg, #080811, #111020 68%, #090914);
+  }
+  .hero-container {
+    display: block; min-height: 0; width: min(100% - 38px, 620px);
+  }
+  .hero-copy { max-width: 100%; padding: 24px 0 0; }
+  .hero-eyebrow { margin: 0 0 24px 3px; font-size: 8px; gap: 9px; }
+  .hero-title { font-size: clamp(58px, 14vw, 92px); line-height: .82; letter-spacing: -.09em; }
+  .hero-name-last { letter-spacing: -.09em; }
+  .hero-description {
+    position: relative; z-index: 5; max-width: 92%; margin: 27px 0 0 3px;
+    padding: 10px 12px; border-left: 2px solid rgba(167,139,250,.8);
+    background: linear-gradient(90deg, rgba(9,9,20,.88), rgba(9,9,20,.52), transparent);
+    border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.75;
+  }
+  .hero-actions { position: relative; z-index: 5; margin: 22px 0 0 3px; gap: 18px; }
+  .hero-bottom-meta { position: relative; z-index: 5; margin: 27px 0 0 3px; font-size: 7px; gap: 14px; }
+  .hero-scene {
+    top: auto; right: -7%; bottom: 36px; width: 112%; height: 52%;
+    opacity: 1; pointer-events: none;
+  }
+  .hero-side-label, .hero-footnote { display: none; }
+  .hero-index { top: 40%; right: 2%; font-size: 64px; opacity: .7; }
+  .scroll-cue { bottom: 16px; z-index: 6; font-size: 7px; }
+  .hero-grid-overlay { opacity: .12; }
+  .about-section, .skills-section, .projects-section, .contact-section { background-color: #0B0A16; }
+}
+@media (max-width: 390px) {
+  .hero-section { min-height: 940px; }
+  .hero-title { font-size: clamp(54px, 13.6vw, 68px); }
+  .hero-description { max-width: 100%; font-size: 13px; }
+  .hero-scene { height: 48%; bottom: 42px; right: -12%; width: 120%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene, .scene-shell canvas { filter: none; }
+}
